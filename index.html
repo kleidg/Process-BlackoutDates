@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dayforce Blackout Dates Setup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00A3E0 0%, #0066B2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            height: 95vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #00A3E0 0%, #0066B2 100%);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .header-text {
+            text-align: left;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .intro p {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            border-color: #00A3E0;
+            box-shadow: 0 8px 20px rgba(0, 163, 224, 0.2);
+        }
+
+        .step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5em;
+            color: #00A3E0;
+            font-weight: bold;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00A3E0 0%, #0066B2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 12px;
+        }
+
+        .step-title {
+            font-size: 0.95em;
+            color: #00A3E0;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            font-size: 0.8em;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .code-path {
+            background: #2d3748;
+            color: #68d391;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75em;
+            margin: 5px 0;
+            display: inline-block;
+        }
+
+        .details-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-card {
+            background: #f8f9fa;
+            border-left: 4px solid #00A3E0;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .detail-card h3 {
+            color: #00A3E0;
+            font-size: 1em;
+            margin-bottom: 8px;
+        }
+
+        .detail-card ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .detail-card li {
+            padding: 4px 0;
+            color: #555;
+            font-size: 0.85em;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .detail-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00A3E0;
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid #f59e0b;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .warning-box strong {
+            color: #92400e;
+            font-size: 0.95em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .warning-box p {
+            color: #78350f;
+            font-size: 0.85em;
+            margin: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .steps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .step:nth-child(3)::after,
+            .step:last-child::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .step::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -25px;
+                transform: translateX(50%);
+            }
+            
+            .details-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="dayforceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00A3E0;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0066B2;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- D letter stylized -->
+                        <path d="M 40 50 L 40 150 L 90 150 C 120 150 140 130 140 100 C 140 70 120 50 90 50 Z M 60 70 L 90 70 C 105 70 120 80 120 100 C 120 120 105 130 90 130 L 60 130 Z" fill="url(#dayforceGradient)"/>
+                        <!-- Stylized clock/time element -->
+                        <circle cx="145" cy="100" r="35" fill="none" stroke="url(#dayforceGradient)" stroke-width="6"/>
+                        <line x1="145" y1="100" x2="145" y2="75" stroke="url(#dayforceGradient)" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="145" y1="100" x2="165" y2="100" stroke="url(#dayforceGradient)" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>Blackout Dates Setup</h1>
+                    <p>Prevent time-off requests during peak business periods</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                <p><strong>Quick Overview:</strong> Blackout dates restrict employee time-off requests during holidays or critical business days. Follow these 5 steps to configure them in Dayforce.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Navigate</div>
+                    <div class="step-desc">Go to Time Away From Work</div>
+                    <div class="code-path">Blackout Dates</div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Add Record</div>
+                    <div class="step-desc">Click "Add" and enter a descriptive name</div>
+                    <div class="code-path">e.g., "Holiday 2024"</div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Set Dates</div>
+                    <div class="step-desc">Define start and end dates for blackout</div>
+                    <div class="code-path">Dec 20 - Jan 5</div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Assign Scope</div>
+                    <div class="step-desc">Select locations or leave blank for all</div>
+                    <div class="code-path">Optional</div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Link Policy</div>
+                    <div class="step-desc">Add to Time Off Policy to enforce</div>
+                    <div class="code-path">REQUIRED</div>
+                </div>
+            </div>
+
+            <div class="details-section">
+                <div class="detail-card">
+                    <h3>📍 Step 5 Details: Link to Policy</h3>
+                    <ul>
+                        <li>Navigate to Time Off Policy</li>
+                        <li>Open the relevant policy</li>
+                        <li>Find Blackout Dates section</li>
+                        <li>Select your blackout date(s)</li>
+                        <li>Save the policy</li>
+                    </ul>
+                </div>
+
+                <div class="detail-card">
+                    <h3>💡 Key Points</h3>
+                    <ul>
+                        <li>Organization-wide: Leave location blank</li>
+                        <li>Specific sites: Select from dropdown</li>
+                        <li>Multiple locations supported</li>
+                        <li>Only affects assigned employees</li>
+                        <li>Update annually as needed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Critical: Blackout dates won't be enforced until linked to a Time Off Policy!</strong>
+                <p>Employees must be assigned to a policy containing the blackout dates for restrictions to apply.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
